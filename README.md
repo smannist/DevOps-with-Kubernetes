@@ -1,4 +1,5 @@
 # DevOps-with-Kubernetes
+
 https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026
 
 ## Exercises
@@ -6,3 +7,4 @@ https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026
 ### Chapter 2
 
 - [1.1.](https://github.com/smannist/DevOps-with-Kubernetes/tree/1.1/log-output)
+- [1.2.](https://github.com/smannist/DevOps-with-Kubernetes/tree/1.2/todo-app)
