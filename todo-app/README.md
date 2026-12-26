@@ -18,6 +18,13 @@ docker run -e PORT=8080 smannist/todo-app:1.0
 ## Deploying to Kubernetes
 
 ```
+kubectl apply -f manifests/deployment.yaml
+kubectl logs -f deployment/todo-app-dep
+```
+
+Without the manifest:
+
+```
 kubectl create deployment todo-app --image=smannist/todo-app:1.0
 kubectl logs -f deployment/todo-app
 ```
