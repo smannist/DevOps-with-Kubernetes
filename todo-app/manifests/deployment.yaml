@@ -14,4 +14,7 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: smannist/todo-app:1.0
+          image: smannist/todo-app:1.5
+          env:
+            - name: PORT
+              value: "3000"

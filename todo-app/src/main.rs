@@ -1,7 +1,8 @@
 use std::env;
 
-use axum::Router;
 use tokio::net::TcpListener;
+
+mod routes;
 
 #[tokio::main]
 async fn main() {
@@ -15,5 +16,5 @@ async fn main() {
 
     println!("Server started in port {port}");
 
-    axum::serve(listener, Router::new()).await.unwrap();
+    axum::serve(listener, routes::router()).await.unwrap();
 }
