@@ -26,8 +26,7 @@ k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2
 Deploy the app and the service:
 
 ```
-kubectl apply -f manifests/deployment.yaml
-kubectl apply -f manifests/service.yaml
+kubectl apply -f manifests/
 ```
 
 Open http://localhost:8082

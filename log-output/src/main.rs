@@ -1,16 +1,21 @@
-use std::thread::sleep;
-use std::time::Duration;
+use std::thread;
 
-use jiff::Timestamp;
+use tokio::net::TcpListener;
 use uuid::Uuid;
 
-fn main() {
+mod routes;
+mod status;
+
+#[tokio::main]
+async fn main() {
     let id = Uuid::new_v4();
 
-    loop {
-        let ts = Timestamp::now()
-            .strftime("%Y-%m-%dT%H:%M:%S%.3fZ");
-        println!("{ts}: {id}");
-        sleep(Duration::from_secs(5));
-    }
+    thread::spawn(move || status::log_status(id));
+
+    let listener =
+        TcpListener::bind("0.0.0.0:3000").await.unwrap();
+
+    axum::serve(listener, routes::router(id))
+        .await
+        .unwrap();
 }
