@@ -17,19 +17,19 @@ docker run -e PORT=8080 -p 8080:8080 smannist/todo-app:1.5
 
 ## Deploying to Kubernetes
 
-Create the cluster with the NodePort mapped to port 8082:
+Create the cluster with the Ingress mapped to port 8081:
 
 ```
 k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2
 ```
 
-Deploy the app and the service:
+Deploy the app, the service and the ingress:
 
 ```
 kubectl apply -f manifests/
 ```
 
-Open http://localhost:8082
+Open http://localhost:8081
 
 To check the logs:
 
